@@ -1,5 +1,7 @@
 package attr
 
+import "strings"
+
 type Lexer struct {
 	input        string
 	position     int
@@ -40,10 +42,10 @@ func (l *Lexer) NextToken() Token {
 		tok.Type = TokenEOF
 		tok.Literal = "EOF"
 	default:
-		tok.Literal = l.readIdentifier()
+		tok.Literal = strings.ToUpper(l.readIdentifier())
 		tok.Type, err = LookupKeyword(tok.Literal)
 		if err != nil {
-			panic(err)
+			tok.Type = TokenIllegal
 		}
 
 		return tok

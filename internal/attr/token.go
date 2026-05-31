@@ -18,42 +18,44 @@ const (
 	TokenAnd = "+"
 	TokenOr  = ","
 
+	TokenAttribute = "ATTRIBUTE"
+
 	// Attribute Keywords
-	TokenArchive           = "Archive"
-	TokenCompressed        = "Compressed"
-	TokenDevice            = "Device"
-	TokenDirectory         = "Directory"
-	TokenEncrypted         = "Encrypted"
-	TokenHidden            = "Hidden"
-	TokenIntegrityStream   = "IntegrityStream"
-	TokenNormal            = "Normal"
-	TokenNoScrubData       = "NoScrubData"
-	TokenNotContentIndexed = "NotContentIndexed"
-	TokenOffline           = "Offline"
-	TokenReadOnly          = "ReadOnly"
-	TokenReparsePoint      = "ReparsePoint"
-	TokenSparseFile        = "SparseFile"
-	TokenSystem            = "System"
-	TokenTemporary         = "Temporary"
+	TokenArchive           = "ARCHIVE"
+	TokenCompressed        = "COMPRESSED"
+	TokenDevice            = "DEVICE"
+	TokenDirectory         = "DIRECTORY"
+	TokenEncrypted         = "ENCRYPTED"
+	TokenHidden            = "HIDDEN"
+	TokenIntegrityStream   = "INTEGRITYSTREAM"
+	TokenNormal            = "NORMAL"
+	TokenNoScrubData       = "NOSCRUBDATA"
+	TokenNotContentIndexed = "NOTCONTENTINDEXED"
+	TokenOffline           = "OFFLINE"
+	TokenReadOnly          = "READONLY"
+	TokenReparsePoint      = "REPARSEPOINT"
+	TokenSparseFile        = "SPARSEFILE"
+	TokenSystem            = "SYSTEM"
+	TokenTemporary         = "TEMPORARY"
 )
 
 var attributeKeywords = map[string]TokenType{
-	"Archive":           TokenArchive,
-	"Compressed":        TokenCompressed,
-	"Device":            TokenDevice,
-	"Directory":         TokenDirectory,
-	"Encrypted":         TokenEncrypted,
-	"Hidden":            TokenHidden,
-	"IntegrityStream":   TokenIntegrityStream,
-	"Normal":            TokenNormal,
-	"NoScrubData":       TokenNoScrubData,
-	"NotContentIndexed": TokenNotContentIndexed,
-	"Offline":           TokenOffline,
-	"ReadOnly":          TokenReadOnly,
-	"ReparsePoint":      TokenReparsePoint,
-	"SparseFile":        TokenSparseFile,
-	"System":            TokenSystem,
-	"Temporary":         TokenTemporary,
+	"ARCHIVE":           TokenArchive,
+	"COMPRESSED":        TokenCompressed,
+	"DEVICE":            TokenDevice,
+	"DIRECTORY":         TokenDirectory,
+	"ENCRYPTED":         TokenEncrypted,
+	"HIDDEN":            TokenHidden,
+	"INTEGRITYSTREAM":   TokenIntegrityStream,
+	"NORMAL":            TokenNormal,
+	"NOSCRUBDATA":       TokenNoScrubData,
+	"NOTCONTENTINDEXED": TokenNotContentIndexed,
+	"OFFLINE":           TokenOffline,
+	"READONLY":          TokenReadOnly,
+	"REPARSEPOINT":      TokenReparsePoint,
+	"SPARSEFILE":        TokenSparseFile,
+	"SYSTEM":            TokenSystem,
+	"TEMPORARY":         TokenTemporary,
 }
 
 func LookupKeyword(attr string) (TokenType, error) {

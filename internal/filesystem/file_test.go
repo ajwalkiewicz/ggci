@@ -72,7 +72,7 @@ func TestShouldIncludeFileAllowsHiddenWhenAttributesAskForHidden(t *testing.T) {
 	}
 
 	op := emptyOptions()
-	op.Attributes = "Hidden"
+	op.Attributes = "HIDDEN"
 
 	if !meetsCriteria(info, op, parseAttributes(t, op.Attributes)) {
 		t.Fatal("hidden file should be included when -Attributes Hidden is used")

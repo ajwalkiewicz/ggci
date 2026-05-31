@@ -13,12 +13,12 @@ func TestNextToken(t *testing.T) {
 		expectedType    TokenType
 		expectedLiteral string
 	}{
-		{TokenArchive, "Archive"},
+		{TokenArchive, "ARCHIVE"},
 		{TokenAnd, "+"},
 		{TokenNot, "!"},
-		{TokenDirectory, "Directory"},
+		{TokenDirectory, "DIRECTORY"},
 		{TokenOr, ","},
-		{TokenHidden, "Hidden"},
+		{TokenHidden, "HIDDEN"},
 		{TokenEOF, "EOF"},
 	}
 

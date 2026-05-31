@@ -13,6 +13,7 @@ type PostFileInfoValidator struct {
 	Options  *options.Options
 	FileInfo fs.FileInfo
 	RootNode *attr.RootNode
+	Errors   []string
 }
 
 func NewPostFileInfoValidator(op *options.Options) *PostFileInfoValidator {
@@ -20,9 +21,17 @@ func NewPostFileInfoValidator(op *options.Options) *PostFileInfoValidator {
 	p := attr.NewParser(l)
 	node := p.ParseRootNode()
 
+	var errors []string
+	if len(p.Errors()) > 0 {
+		for _, err := range p.Errors() {
+			errors = append(errors, err)
+		}
+	}
+
 	return &PostFileInfoValidator{
 		Options:  op,
 		RootNode: &node,
+		Errors:   errors,
 	}
 }
 
@@ -72,7 +81,7 @@ func matchAttributes(fi fs.FileInfo, rn *attr.RootNode) bool {
 }
 
 func attributesMentionsHidden(attributes string) bool {
-	return strings.Contains(attributes, "Hidden")
+	return strings.Contains(attributes, attr.TokenHidden)
 }
 
 type PreFileInfoValidator struct {

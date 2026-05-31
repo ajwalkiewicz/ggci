@@ -13,6 +13,7 @@ import (
 
 const (
 	ExitSuccess int = iota
+	ExitParsingFlagsError
 	ExitGeneralError
 	ExitParsingError
 	ExitReadingError
@@ -47,7 +48,8 @@ func Run(args []string) int {
 		}
 
 		if err != nil {
-			fmt.Printf("Error when reading path %s: %s", path, err)
+			fmt.Println("Exiting. Run into following errors:\n", err)
+			return ExitGeneralError
 		}
 
 	}
@@ -115,7 +117,7 @@ func ParseArgs(args []string) (*options.Options, error) {
 
 	showVersion := fs.Bool("Version", false, "print version and exit")
 
-	// Help
+	// Help & Version
 	help := fs.Bool("help", false, "print help message")
 	fs.Usage = CustomUsage
 
@@ -133,6 +135,7 @@ func ParseArgs(args []string) (*options.Options, error) {
 
 	op.Path = fs.Args()
 
+	// Post processing
 	if *tmpExclude != "" {
 		op.Exclude = strings.Split(*tmpExclude, ",")
 	}
@@ -140,6 +143,10 @@ func ParseArgs(args []string) (*options.Options, error) {
 		op.Include = strings.Split(*tmpInclude, ",")
 	}
 
+	op.Attributes = strings.ToUpper(op.Attributes)
+
+	// In original GCI size of letters don't matter, this enables similar
+	// behavior
 	if op.Legacy {
 		op.Filter = strings.ToUpper(op.Filter)
 
@@ -156,7 +163,6 @@ func ParseArgs(args []string) (*options.Options, error) {
 		op.Include = newInclude
 	}
 
-	// Further custom validations:
 	if len(op.Path) == 0 {
 		op.Path = []string{"."}
 	}

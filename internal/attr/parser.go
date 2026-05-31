@@ -37,6 +37,9 @@ func NewParser(l *Lexer) *Parser {
 	p.prefixParseFns = make(map[TokenType]prefixParseFn)
 	p.infixParseFns = make(map[TokenType]infixParseFn)
 
+	// Illegal
+	p.registerPrefix(TokenIllegal, p.parseIllegalAttribute)
+
 	// Attributes
 	p.registerPrefix(TokenArchive, p.parseAttributeLiteralNode)
 	p.registerPrefix(TokenCompressed, p.parseAttributeLiteralNode)
@@ -169,6 +172,17 @@ func (p *Parser) parseNode(precedence int) Node {
 	}
 
 	return leftNode
+}
+
+func (p *Parser) parseIllegalAttribute() Node {
+	msg := fmt.Sprintf("attribute %q is not supported", p.curToken.Literal)
+	p.errors = append(p.errors, msg)
+
+	node := &AttributeLiteralNode{
+		Token: p.curToken,
+		Value: p.curToken.Type,
+	}
+	return node
 }
 
 func (p *Parser) noPrefixParseFnError(t TokenType) {

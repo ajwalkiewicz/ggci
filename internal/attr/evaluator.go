@@ -141,10 +141,10 @@ func evalInfixExpression(operator string, left, right Object) Object {
 		return newError("Only booleans are supported")
 	}
 
-	switch {
-	case operator == "+":
+	switch operator {
+	case "+":
 		return nativeBoolToBooleanObject(left.(*Boolean).Value && right.(*Boolean).Value)
-	case operator == ",":
+	case ",":
 		return nativeBoolToBooleanObject(left.(*Boolean).Value || right.(*Boolean).Value)
 	default:
 		return newError("unknown operator: %s %s %s", left.Type(), operator, right.Type())

@@ -1,6 +1,7 @@
 package filesystem
 
 import (
+	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -22,6 +23,10 @@ func GetListingByDir(path string, op *options.Options) (ListingByDir, error) {
 	}
 
 	postFileInfoValidator := NewPostFileInfoValidator(op)
+	if len(postFileInfoValidator.Errors) > 0 {
+		msg := strings.Join(postFileInfoValidator.Errors, "\n\t")
+		return nil, fmt.Errorf("%s", msg)
+	}
 
 	walkFn := func(path string, d fs.DirEntry, walkErr error) error {
 		if walkErr != nil {
@@ -116,6 +121,10 @@ func GetSingleFileStat(path string, op *options.Options) (ListingByDir, error) {
 	}
 
 	postFileInfoValidator := NewPostFileInfoValidator(op)
+	if len(postFileInfoValidator.Errors) > 0 {
+		msg := strings.Join(postFileInfoValidator.Errors, "\n\t")
+		return nil, fmt.Errorf("Validation encountered following errors:\n\t%s", msg)
+	}
 
 	// Skip creating Item and adding if it doesn't match criteria
 	if !postFileInfoValidator.Match(fi) {

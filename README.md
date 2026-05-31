@@ -64,6 +64,8 @@ ggci -Version
 
 ## Usage
 
+TODO: Write example of usages
+
 ## Legacy
 
 Legacy Mode emulates selected Windows Mode flags on Linux.
@@ -78,4 +80,4 @@ The System flag is currently not mapped because Linux has no direct equivalent.
 
 ## Architecture
 
-TODO
+TODO: Show simple schemes of architecture
