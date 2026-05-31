@@ -101,7 +101,7 @@ func ParseArgs(args []string) (*options.Options, error) {
 	)
 
 	// Int flags
-	fs.Int64Var(&op.Depth, "Depth", 0, "Depth of recursion")
+	fs.IntVar(&op.Depth, "Depth", 0, "Depth of recursion")
 
 	// Boolean Flags
 	fs.BoolVar(&op.File, "File", false, "Get a list of files")

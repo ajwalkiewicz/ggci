@@ -28,6 +28,11 @@ func GetListingByDir(path string, op *options.Options) (ListingByDir, error) {
 		return nil, fmt.Errorf("%s", msg)
 	}
 
+	basePath, err := filepath.Abs(path)
+	if err != nil {
+		return nil, err
+	}
+
 	walkFn := func(path string, d fs.DirEntry, walkErr error) error {
 		if walkErr != nil {
 			// For now: ignore inaccessible paths and continue.
@@ -51,6 +56,21 @@ func GetListingByDir(path string, op *options.Options) (ListingByDir, error) {
 
 				return nil
 			}
+
+		}
+
+		// If -Recurse is enabled
+		if op.Recurse {
+			relPath, err := filepath.Rel(basePath, path)
+			if err != nil {
+				return err
+			}
+
+			levels := len(strings.Split(relPath, "/"))
+			if levels > op.Depth+1 {
+				return fs.SkipDir
+			}
+
 		}
 
 		// Pre-FileInfo Validation
