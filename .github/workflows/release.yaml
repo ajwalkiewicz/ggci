@@ -25,7 +25,7 @@ jobs:
 
       - name: Build project
         run: |
-          make build
+          make build-all
 
       - name: Upload binary
         uses: actions/upload-artifact@v7
