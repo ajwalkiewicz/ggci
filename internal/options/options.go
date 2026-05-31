@@ -34,7 +34,7 @@ type Options struct {
 	Exclude       []string
 	Include       []string
 	Filter        string
-	Depth         int64
+	Depth         int
 	File          bool
 	Directory     bool
 	FollowSymlink bool
