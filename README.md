@@ -68,6 +68,8 @@ TODO: Write example of usages
 
 ## Legacy
 
+### Modes
+
 Legacy Mode emulates selected Windows Mode flags on Linux.
 The System flag is currently not mapped because Linux has no direct equivalent.
 
@@ -77,6 +79,29 @@ The System flag is currently not mapped because Linux has no direct equivalent.
 - h = basename starts with "."
 - s = unsupported, always false
 - l = symlink
+
+### Path
+
+There is incompatibility almost impossible to overcome on Linux. Namely in
+Powershell user can use commas `','` as the separator between paths. The
+problem is that on Linux comma is a valid character in the file name.
+
+To work around that, wrap a comma-containing path in quotes inside the `-Path`
+value. The outer double quotes below are processed by the shell. The inner
+single quotes are passed to `ggci`, where they mark the comma as part of the
+file name.
+
+For example:
+
+```bash
+ggci -Path "/bin,',test'"
+```
+
+For a single comma-containing path, positional syntax is simpler:
+
+```bash
+ggci ',test'
+```
 
 ## Architecture
 

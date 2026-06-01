@@ -25,6 +25,9 @@ build-all:
 	$(MAKE) build GOOS=linux GOARCH=arm64
 	$(MAKE) build GOOS=linux GOARCH=arm
 
+test:
+	go test -v ./...
+
 version:
 	@echo $(VERSION)
 

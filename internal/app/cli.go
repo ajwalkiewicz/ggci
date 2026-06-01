@@ -32,7 +32,8 @@ func Run(args []string) int {
 
 	// First version will keep everything in the map and slice, later on, it needs to
 	// be optimized to actually work in streaming mode, to not store everything.
-	var listingsByDir filesystem.ListingByDir
+	var listingsByDir []filesystem.ListingByDir
+	var tmpListingsByDir filesystem.ListingByDir
 
 	for _, path := range options.Path {
 		info, err := filesystem.GetStats(path, options)
@@ -42,9 +43,9 @@ func Run(args []string) int {
 		}
 
 		if info.IsDir() {
-			listingsByDir, err = filesystem.GetListingByDir(path, options)
+			tmpListingsByDir, err = filesystem.GetListingByDir(path, options)
 		} else {
-			listingsByDir, err = filesystem.GetSingleFileStat(path, options)
+			tmpListingsByDir, err = filesystem.GetSingleFileStat(path, options)
 		}
 
 		if err != nil {
@@ -52,6 +53,7 @@ func Run(args []string) int {
 			return ExitGeneralError
 		}
 
+		listingsByDir = append(listingsByDir, tmpListingsByDir)
 	}
 
 	var formatter output.Formatter
@@ -65,16 +67,19 @@ func Run(args []string) int {
 		formatter = &output.NameFormatter{}
 	}
 
-	listings := filesystem.MapToDirectoryListings(listingsByDir)
+	for _, listingGroup := range listingsByDir {
+		listings := filesystem.MapToDirectoryListings(listingGroup)
 
-	for _, listing := range listings {
-		if len(listing.Items) == 0 {
-			continue
-		}
+		for _, listing := range listings {
+			if len(listing.Items) == 0 {
+				continue
+			}
 
-		if err := formatter.Format(listing, os.Stdout); err != nil {
-			fmt.Println("Error writing output:", err)
-			return ExitGeneralError
+			if err := formatter.Format(listing, os.Stdout); err != nil {
+				fmt.Println("Error writing output:", err)
+				return ExitGeneralError
+			}
+
 		}
 	}
 
@@ -88,6 +93,7 @@ func ParseArgs(args []string) (*options.Options, error) {
 	fs := flag.NewFlagSet("ggci", flag.ExitOnError)
 
 	// Flags that needs to be converted to []string
+	tmpPath := fs.String("Path", "", "Paths to check, by default current working directory")
 	tmpExclude := fs.String("Exclude", "", "Exclude entires that match pattern")
 	tmpInclude := fs.String("Include", "", "Shows items that match the pattern")
 
@@ -133,14 +139,25 @@ func ParseArgs(args []string) (*options.Options, error) {
 		os.Exit(0)
 	}
 
-	op.Path = fs.Args()
-
 	// Post processing
 	if *tmpExclude != "" {
 		op.Exclude = strings.Split(*tmpExclude, ",")
 	}
 	if *tmpInclude != "" {
 		op.Include = strings.Split(*tmpInclude, ",")
+	}
+	if *tmpPath != "" {
+		op.Path, err = ParsePathFlag(*tmpPath)
+	} else {
+		op.Path = fs.Args()
+	}
+
+	if err != nil {
+		return nil, err
+	}
+
+	if *tmpPath != "" && len(fs.Args()) > 0 {
+		return nil, fmt.Errorf("Cannot use -Path and positional arguments at the same time")
 	}
 
 	op.Attributes = strings.ToUpper(op.Attributes)
