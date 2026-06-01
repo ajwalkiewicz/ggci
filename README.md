@@ -82,7 +82,7 @@ The System flag is currently not mapped because Linux has no direct equivalent.
 
 ### Path
 
-There is incompatibility almost impossible to overcome on Linux. Namely in
+There is incompatibility almost impossible to overcome on Linux. Namely, a PowerShell user can use commas `','` as the separator between paths. The problem is that on Linux a comma is a valid character in the file name.
 Powershell user can use commas `','` as the separator between paths. The
 problem is that on Linux comma is a valid character in the file name.
 
