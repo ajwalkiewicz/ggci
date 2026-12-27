@@ -4,6 +4,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"runtime"
 	"strings"
 
 	"github.com/ajwalkiewicz/ggci/internal/filesystem"
@@ -115,7 +116,7 @@ func ParseArgs(args []string) (*options.Options, error) {
 	fs.BoolVar(&op.System, "System", false, "Show only system items")
 	fs.BoolVar(&op.Legacy, "Legacy", false, "Print output in Windows style")
 
-	showVersion := fs.Bool("Version", false, "print version and exit")
+	showVersion := fs.Bool("Version", false, "print version and architecture and exit")
 
 	// Help & Version
 	help := fs.Bool("help", false, "print help message")
@@ -129,7 +130,7 @@ func ParseArgs(args []string) (*options.Options, error) {
 	}
 
 	if *showVersion {
-		fmt.Println("ggci", version)
+		fmt.Println("ggci", version, runtime.GOARCH)
 		os.Exit(0)
 	}
 
