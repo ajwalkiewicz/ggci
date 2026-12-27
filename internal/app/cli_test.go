@@ -1,6 +1,7 @@
 package app
 
 import (
+	"flag"
 	"os"
 	"os/exec"
 	"runtime"
@@ -9,13 +10,12 @@ import (
 
 func TestVersion(t *testing.T) {
 	// -Version exits the process, so exercise it in a child test binary.
-	if os.Getenv("GGCI_TEST_VERSION") == "1" {
-		Run([]string{"-Version"})
-		return
+	if args := flag.Args(); len(args) == 1 && args[0] == "-Version" {
+		Run(args)
+		t.Fatal("-Version returned instead of exiting")
 	}
 
-	cmd := exec.Command(os.Args[0], "-test.run=^TestVersion$")
-	cmd.Env = []string{"GGCI_TEST_VERSION=1"}
+	cmd := exec.Command(os.Args[0], "-test.run=^TestVersion$", "--", "-Version")
 	got, err := cmd.CombinedOutput()
 	if err != nil {
 		t.Fatalf("-Version: %v: %s", err, got)
